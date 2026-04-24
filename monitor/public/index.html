@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Bank - Network Monitor</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="soc-container">
+        <!-- Header -->
+        <header class="soc-header">
+            <div class="header-content">
+                <div class="logo-and-title">
+                    <svg class="monitor-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00ff88;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#00dd77;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 100 20 L 160 50 L 160 100 Q 160 150 100 180 Q 40 150 40 100 L 40 50 Z"
+                              fill="url(#logoGradient)" stroke="#00ff88" stroke-width="2"/>
+                        <text x="100" y="140" font-size="90" font-weight="bold" fill="#0a0e27"
+                              text-anchor="middle" font-family="Arial, sans-serif">Z</text>
+                    </svg>
+                    <div class="title-section">
+                        <h1>Zenith Bank Network Monitor</h1>
+                        <p class="subtitle">Real-time Network Health Dashboard</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <span id="timestamp" class="timestamp">--:-- --</span>
+                <div class="status-indicator" id="overallStatus">
+                    <span class="status-dot online"></span>
+                    <span>MONITORING</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="soc-main">
+            <!-- Network Diagram -->
+            <div class="network-section">
+                <h2>Network Topology</h2>
+                <div class="diagram-container">
+                    <!-- System Status Banner -->
+                    <div id="systemStatusBanner" class="system-status-banner">
+                        <span class="status-indicator-dot"></span>
+                        <span id="systemStatusText">✓ ALL SYSTEMS ONLINE</span>
+                    </div>
+                    <svg class="network-diagram" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet">
+                        <!-- Connection lines -->
+                        <line id="lineWD" x1="150" y1="250" x2="450" y2="250" stroke="#00ff88" stroke-width="3" class="connection-line active"/>
+                        <line id="lineDB" x1="550" y1="250" x2="850" y2="250" stroke="#00ff88" stroke-width="3" class="connection-line active"/>
+
+                        <!-- Webserver -->
+                        <g id="webserverNode" class="node-group">
+                            <circle class="node-glow" cx="150" cy="250" r="70"/>
+                            <circle class="node-warning-ring" cx="150" cy="250" r="85" style="display: none;"/>
+                            <rect class="node-bg" x="110" y="210" width="80" height="80" rx="8"/>
+                            <text x="150" y="260" text-anchor="middle" class="node-label-main">WEB</text>
+                            <text x="150" y="280" text-anchor="middle" class="node-status">●UP</text>
+                        </g>
+
+                        <!-- Switch -->
+                        <g id="switchNode" class="node-group">
+                            <circle class="node-glow" cx="500" cy="250" r="70"/>
+                            <circle class="node-warning-ring" cx="500" cy="250" r="85" style="display: none;"/>
+                            <rect class="node-bg" x="460" y="210" width="80" height="80" rx="8"/>
+                            <text x="500" y="245" text-anchor="middle" class="node-label-main">🔀</text>
+                            <text x="500" y="280" text-anchor="middle" class="node-status">●UP</text>
+                        </g>
+
+                        <!-- Database -->
+                        <g id="databaseNode" class="node-group">
+                            <circle class="node-glow" cx="850" cy="250" r="70"/>
+                            <circle class="node-warning-ring" cx="850" cy="250" r="85" style="display: none;"/>
+                            <rect class="node-bg" x="810" y="210" width="80" height="80" rx="8"/>
+                            <text x="850" y="260" text-anchor="middle" class="node-label-main">DB</text>
+                            <text x="850" y="280" text-anchor="middle" class="node-status">●UP</text>
+                        </g>
+
+                        <!-- Warning icon (hidden by default) -->
+                        <g id="dbWarning" class="warning-icon" style="display: none;">
+                            <circle cx="880" cy="160" r="25" fill="#ff4444"/>
+                            <text x="880" y="172" text-anchor="middle" font-size="40" fill="white">⚠</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Status Panel -->
+            <div class="status-panel">
+                <div class="status-card">
+                    <div class="status-header">
+                        <h3>Webserver</h3>
+                        <span class="status-badge online" id="webserverBadge">ONLINE</span>
+                    </div>
+                    <div class="status-body">
+                        <p><strong>Host:</strong> <span id="webserverHost">bank-app:3000</span></p>
+                        <p><strong>Status:</strong> <span id="webserverStatus">Healthy</span></p>
+                        <p><strong>Latency:</strong> <span id="webserverLatency">-- ms</span></p>
+                    </div>
+                </div>
+
+                <div class="status-card">
+                    <div class="status-header">
+                        <h3>Network Switch</h3>
+                        <span class="status-badge online" id="switchBadge">ONLINE</span>
+                    </div>
+                    <div class="status-body">
+                        <p><strong>Status:</strong> <span id="switchStatus">Healthy</span></p>
+                        <p><strong>Traffic:</strong> <span id="switchTraffic">Active</span></p>
+                        <p><strong>Latency:</strong> <span id="switchLatency">0 ms</span></p>
+                    </div>
+                </div>
+
+                <div class="status-card">
+                    <div class="status-header">
+                        <h3>Database</h3>
+                        <span class="status-badge online" id="databaseBadge">ONLINE</span>
+                    </div>
+                    <div class="status-body">
+                        <p><strong>Host:</strong> <span id="databaseHost">db:5432</span></p>
+                        <p><strong>Status:</strong> <span id="databaseStatus">Healthy</span></p>
+                        <p><strong>Latency:</strong> <span id="databaseLatency">-- ms</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration -->
+            <div class="config-section">
+                <h3>Database Configuration</h3>
+                <div class="config-inputs">
+                    <div class="config-input-group">
+                        <label>Database Host</label>
+                        <input type="text" id="dbHostInput" value="db" placeholder="e.g., 192.168.1.100">
+                    </div>
+                    <div class="config-input-group">
+                        <label>Database Port</label>
+                        <input type="number" id="dbPortInput" value="5432" min="1" max="65535">
+                    </div>
+                    <button class="btn-update" onclick="updateConfiguration()">Update & Check</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="soc-footer">
+            <p>Zenith Bank Network Operations Center • Real-time Monitoring System</p>
+        </footer>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

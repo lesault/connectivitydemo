@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Bank - Configuration</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="settings-page">
+            <div class="settings-header">
+                <div>
+                    <h1>Zenith Bank Configuration</h1>
+                    <p>Configure database connection settings</p>
+                </div>
+                <a href="/" class="back-link">← Back to Login</a>
+            </div>
+
+            <div class="settings-card">
+                <h2>Database Configuration</h2>
+
+                <div class="form-group">
+                    <label for="dbHost">Database Host/IP Address</label>
+                    <input
+                        type="text"
+                        id="dbHost"
+                        placeholder="e.g., 192.168.1.100 or db.example.com"
+                        value="db"
+                    >
+                    <p class="help-text">Enter the IP address or hostname of the database server</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="dbPort">Database Port</label>
+                    <input
+                        type="number"
+                        id="dbPort"
+                        placeholder="5432"
+                        value="5432"
+                        min="1"
+                        max="65535"
+                    >
+                    <p class="help-text">Default PostgreSQL port is 5432</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="dbName">Database Name</label>
+                    <input
+                        type="text"
+                        id="dbName"
+                        placeholder="bankdb"
+                        value="bankdb"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="dbUser">Database Username</label>
+                    <input
+                        type="text"
+                        id="dbUser"
+                        placeholder="bankuser"
+                        value="bankuser"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="dbPassword">Database Password</label>
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="dbPassword"
+                            placeholder="Enter password"
+                            value="bankpass123"
+                        >
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility()">👁️</button>
+                    </div>
+                    <p class="help-text">Default password is: <code>bankpass123</code></p>
+                </div>
+
+                <div id="settingsError" class="error-message" style="display: none;"></div>
+                <div id="settingsSuccess" class="success-message" style="display: none;"></div>
+
+                <div class="settings-info">
+                    <p><strong>ℹ️ How to apply changes:</strong></p>
+                    <ol>
+                        <li>Click "Test Connection" to verify your settings work</li>
+                        <li>Click "Save & Restart" to apply the new database host</li>
+                        <li>The application will restart and connect to the new database</li>
+                    </ol>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="testDatabaseConnection()">Test Connection</button>
+                    <button class="btn-primary" onclick="saveAndRestartConfiguration()">Save & Restart</button>
+                </div>
+            </div>
+
+            <div class="current-config">
+                <h3>Current Connection Status</h3>
+                <div id="statusBox" class="status-unknown">
+                    <p>Testing connection...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/settings-script.js"></script>
+</body>
+</html>

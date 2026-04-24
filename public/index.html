@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Bank - Login</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <div class="logo-section">
+                <svg class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Bank shield with Z -->
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#0066cc;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0052a3;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Shield shape -->
+                    <path d="M 100 20 L 160 50 L 160 100 Q 160 150 100 180 Q 40 150 40 100 L 40 50 Z"
+                          fill="url(#logoGradient)" stroke="#004080" stroke-width="2"/>
+
+                    <!-- Z letter -->
+                    <text x="100" y="140" font-size="90" font-weight="bold" fill="white"
+                          text-anchor="middle" font-family="Arial, sans-serif">Z</text>
+                </svg>
+                <h1>Zenith Bank</h1>
+                <p>Secure Digital Banking</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">Sign In</button>
+
+                <div id="errorMessage" class="error-message"></div>
+                <div id="successMessage" class="success-message"></div>
+            </form>
+
+            <div class="demo-credentials">
+                <p><strong>Demo Credentials:</strong></p>
+                <ul>
+                    <li>Username: <code>demo</code> | Password: <code>mypassword789</code></li>
+                    <li>Username: <code>john.smith</code> | Password: <code>password123</code></li>
+                    <li>Username: <code>sarah.johnson</code> | Password: <code>secure456</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="accountDetails" class="account-details" style="display: none;">
+            <div class="account-header">
+                <h2>Welcome, <span id="welcomeName"></span></h2>
+                <button class="logout-button" onclick="logout()">Sign Out</button>
+            </div>
+
+            <div class="account-info">
+                <div class="info-card">
+                    <label>Account Holder</label>
+                    <p id="accountHolder"></p>
+                </div>
+
+                <div class="info-card">
+                    <label>Account Number</label>
+                    <p id="accountNumber"></p>
+                </div>
+
+                <div class="info-card">
+                    <label>Account Type</label>
+                    <p id="accountType"></p>
+                </div>
+
+                <div class="info-card balance-card">
+                    <label>Available Balance</label>
+                    <p id="balance" class="balance-amount"></p>
+                </div>
+            </div>
+
+            <div class="account-email">
+                <label>Email Address</label>
+                <p id="accountEmail"></p>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Configuration Settings</h2>
+                    <button class="modal-close" onclick="closeSettings()">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="settings-section">
+                        <h3>Database Configuration</h3>
+
+                        <div class="form-group">
+                            <label for="dbHost">Database Host/IP Address</label>
+                            <input
+                                type="text"
+                                id="dbHost"
+                                placeholder="e.g., 192.168.1.100 or db.example.com"
+                            >
+                            <p class="help-text">Enter the IP address or hostname of the database server</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dbPort">Database Port</label>
+                            <input
+                                type="number"
+                                id="dbPort"
+                                placeholder="5432"
+                                min="1"
+                                max="65535"
+                            >
+                            <p class="help-text">Default PostgreSQL port is 5432</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dbName">Database Name</label>
+                            <input
+                                type="text"
+                                id="dbName"
+                                placeholder="bankdb"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dbUser">Database Username</label>
+                            <input
+                                type="text"
+                                id="dbUser"
+                                placeholder="bankuser"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dbPassword">Database Password</label>
+                            <input
+                                type="password"
+                                id="dbPassword"
+                                placeholder="••••••••"
+                            >
+                        </div>
+                    </div>
+
+                    <div id="settingsError" class="error-message" style="display: none;"></div>
+                    <div id="settingsSuccess" class="success-message" style="display: none;"></div>
+
+                    <div class="settings-info">
+                        <p><strong>⚠️ Note:</strong> Configuration changes require the application container to be restarted. Environment variables in docker-compose.yml will override these settings.</p>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="modal-button secondary" onclick="closeSettings()">Cancel</button>
+                    <button class="modal-button primary" onclick="testDatabaseConnection()">Test Connection</button>
+                    <button class="modal-button primary" onclick="saveConfiguration()">Save Configuration</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
