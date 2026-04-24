@@ -81,9 +81,7 @@ function updateNodeStatus(nodeType, status) {
         const glow = node.querySelector('.node-glow');
         glow.classList.remove('warning');
         const nodeBg = node.querySelector('.node-bg');
-        const nodeLabel = node.querySelector('.node-label-main');
         nodeBg.classList.remove('offline');
-        nodeLabel.classList.remove('offline');
 
         badge.classList.remove('offline');
         badge.classList.add('online');
@@ -100,9 +98,7 @@ function updateNodeStatus(nodeType, status) {
         const glow = node.querySelector('.node-glow');
         glow.classList.add('warning');
         const nodeBg = node.querySelector('.node-bg');
-        const nodeLabel = node.querySelector('.node-label-main');
         nodeBg.classList.add('offline');
-        nodeLabel.classList.add('offline');
 
         badge.classList.remove('online');
         badge.classList.add('offline');
