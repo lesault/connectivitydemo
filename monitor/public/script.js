@@ -83,6 +83,14 @@ function updateNodeStatus(nodeType, status) {
         const nodeBg = node.querySelector('.node-bg');
         nodeBg.classList.remove('offline');
 
+        // Change icon color back to green
+        const icons = node.querySelectorAll('circle, ellipse, rect, path');
+        icons.forEach(icon => {
+            if (icon.getAttribute('stroke')) {
+                icon.setAttribute('stroke', '#00ff88');
+            }
+        });
+
         badge.classList.remove('offline');
         badge.classList.add('online');
         badge.textContent = 'ONLINE';
@@ -99,6 +107,14 @@ function updateNodeStatus(nodeType, status) {
         glow.classList.add('warning');
         const nodeBg = node.querySelector('.node-bg');
         nodeBg.classList.add('offline');
+
+        // Change icon color to grey
+        const icons = node.querySelectorAll('circle, ellipse, rect, path');
+        icons.forEach(icon => {
+            if (icon.getAttribute('stroke')) {
+                icon.setAttribute('stroke', '#888888');
+            }
+        });
 
         badge.classList.remove('online');
         badge.classList.add('offline');

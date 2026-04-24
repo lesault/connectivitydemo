@@ -43,7 +43,10 @@ app.post('/api/health', async (req, res) => {
   // Check webserver (use bank-app hostname for Docker connectivity)
   try {
     const startTime = Date.now();
-    const response = await checkService('bank-app', 3000, '/health', 2000);
+    const response = await Promise.race([
+      checkService('bank-app', 3000, '/health', 2000),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 3000))
+    ]);
     health.webserver.latency = Date.now() - startTime;
     if (response) {
       health.webserver.status = 'up';
@@ -55,13 +58,16 @@ app.post('/api/health', async (req, res) => {
   // Check database
   try {
     const startTime = Date.now();
-    await checkDatabase(
-      dbConfig.host,
-      dbConfig.port,
-      dbConfig.name,
-      dbConfig.user,
-      dbConfig.password
-    );
+    await Promise.race([
+      checkDatabase(
+        dbConfig.host,
+        dbConfig.port,
+        dbConfig.name,
+        dbConfig.user,
+        dbConfig.password
+      ),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 3000))
+    ]);
     health.database.latency = Date.now() - startTime;
     health.database.status = 'up';
   } catch (err) {
